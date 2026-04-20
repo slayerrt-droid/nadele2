@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RunPro Dual GPS - 정밀함의 새로운 정의</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;family=Space_Grotesk:wght@300;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-primary": "#1a0010",
+                "inverse-surface": "#e8e0f0",
+                "on-secondary-fixed-variant": "#004d4d",
+                "surface-container-low": "#111118",
+                "background": "#0a0a12",
+                "error": "#ff4444",
+                "on-error": "#1a0000",
+                "inverse-primary": "#8c0038",
+                "outline": "#5a5068",
+                "secondary-fixed": "#c0fff4",
+                "secondary-container": "#004d3d",
+                "inverse-on-surface": "#0a0a12",
+                "on-background": "#e8e0f0",
+                "outline-variant": "#302840",
+                "surface-dim": "#0f0f1a",
+                "on-tertiary": "#1a1000",
+                "primary-container": "#b3004e",
+                "tertiary-container": "#665200",
+                "secondary": "#00ffcc",
+                "surface-container-lowest": "#0a0a12",
+                "on-surface-variant": "#a098b0",
+                "surface-container-high": "#1e1e30",
+                "on-tertiary-fixed-variant": "#665200",
+                "on-surface": "#e8e0f0",
+                "tertiary-fixed": "#fff0c0",
+                "on-primary-container": "#ffe0ec",
+                "on-error-container": "#ffa0a0",
+                "on-secondary-fixed": "#001a1a",
+                "secondary-fixed-dim": "#00e6b8",
+                "tertiary-fixed-dim": "#ffe04a",
+                "surface-tint": "#ff2d78",
+                "surface": "#0f0f1a",
+                "on-secondary": "#001a1a",
+                "surface-variant": "#1e1e30",
+                "primary-fixed-dim": "#ff80aa",
+                "on-primary-fixed": "#3d0020",
+                "error-container": "#3d0f0f",
+                "surface-container": "#141422",
+                "primary-fixed": "#ffe0ec",
+                "on-tertiary-fixed": "#1a1000",
+                "on-primary-fixed-variant": "#8c0038",
+                "on-secondary-container": "#c0fff4",
+                "surface-container-highest": "#28283e",
+                "surface-bright": "#1a1a2e",
+                "tertiary": "#ffe04a",
+                "primary": "#ff2d78",
+                "on-tertiary-container": "#fff0c0"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["Sora"],
+                "body": ["Inter"],
+                "label": ["Space Grotesk"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0a0a12;
+            color: #e8e0f0;
+            font-family: 'Inter', sans-serif;
+        }
+        .neon-glow-text {
+            text-shadow: 0 0 8px rgba(255, 45, 120, 0.8);
+        }
+        .neon-border {
+            border: 1px solid rgba(255, 45, 120, 0.3);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.05);
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(255, 255, 255, 0.02) 50%);
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar Shell -->
+<nav class="fixed top-0 w-full z-50 bg-[#0a0a12]/80 backdrop-blur-md border-b border-[#ff2d78]/30 shadow-[0_4_20px_rgba(0,0,0,0.5)]">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-bold text-[#ff2d78] drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] font-['Sora'] uppercase tracking-wider">
+            RunPro
+        </div>
+<!-- Desktop Links -->
+<div class="hidden md:flex items-center gap-8 font-['Sora'] font-bold uppercase tracking-wider text-sm">
+<a class="text-white/70 hover:text-[#ff2d78] hover:drop-shadow-[0_0_5px_#ff2d78] transition-all" href="#">기능</a>
+<a class="text-white/70 hover:text-[#ff2d78] hover:drop-shadow-[0_0_5px_#ff2d78] transition-all" href="#">기술</a>
+<a class="text-white/70 hover:text-[#ff2d78] hover:drop-shadow-[0_0_5px_#ff2d78] transition-all" href="#">분석</a>
+<a class="text-white/70 hover:text-[#ff2d78] hover:drop-shadow-[0_0_5px_#ff2d78] transition-all" href="#">사양</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2 bg-transparent border border-[#ff2d78] text-[#ff2d78] font-['Sora'] font-bold uppercase tracking-wider text-sm hover:bg-[#ff2d78] hover:text-[#1a0010] hover:shadow-[0_0_16px_rgba(255,45,120,0.4)] transition-all duration-300">
+                구매하기
+            </button>
+<button class="md:hidden text-[#ff2d78]">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="relative">
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+<div class="absolute inset-0 z-0 bg-gradient-to-b from-[#1a1a2e] to-[#0a0a12]"></div>
+<div class="absolute inset-0 opacity-20 scanline pointer-events-none"></div>
+<div class="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+<div class="space-y-6">
+<span class="inline-block font-label text-secondary tracking-widest uppercase text-xs px-3 py-1 border border-secondary/30 rounded-full">차세대 L1+L5 기술</span>
+<h1 class="text-6xl md:text-8xl font-headline font-extrabold tracking-tighter leading-none">
+                    정밀함의 <br/> <span class="text-[#ff2d78] neon-glow-text">새로운 정의.</span>
+</h1>
+<p class="text-on-surface-variant font-body text-lg md:text-xl max-w-md">
+                    L1+L5 듀얼 GPS로 도심의 빌딩 숲을 정복하세요. 신호 끊김 없는 100%의 정확도, 그리고 무한한 스타일.
+                </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="px-8 py-4 bg-[#ff2d78] text-[#1a0010] font-headline font-bold uppercase tracking-widest hover:scale-105 hover:shadow-[0_0_24px_rgba(255,45,120,0.6)] transition-all duration-300">
+                        지금 사전 예약
+                    </button>
+<button class="px-8 py-4 border border-outline text-on-surface font-headline font-bold uppercase tracking-widest hover:border-secondary hover:text-secondary transition-all flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="play_circle">play_circle</span>
+                        기능 보기
+                    </button>
+</div>
+</div>
+<div class="relative">
+<div class="absolute inset-0 bg-primary/20 blur-[120px] rounded-full"></div>
+<img alt="RunPro Dual GPS Watch" class="relative z-10 w-full drop-shadow-[0_35px_35px_rgba(0,0,0,0.5)] transform hover:scale-[1.02] transition-transform duration-700" data-alt="Premium sleek smartwatch with neon pink glowing interface, floating in dark studio environment with dramatic cyan and pink backlighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBecxRjxZZK07OMn7EUUocOQiHGYk-06r8QQ0lFkO9FYmZkVb-dGPtTP6z1yMCdl2Y2qnZ6wycTOhi1pIho9UmIboOy2W5NcjIb50LkL5HlMLmIvi6uXQoAnFiHyd7pDZajvQlGRBTKo4K-0WRkGIF0-786jjJLw0xa_2ncQcdrqI_0F7gzb-5owSwEz2LrmW_OphUeY_MYHEZU7EHYrimjmL16qv7RDQhzTaV9kuF1y2rW1ckLlpGTnwieM39FPWjNDk7Cy0uKCeXY"/>
+</div>
+</div>
+</section>
+<!-- Features: Dual GPS -->
+<section class="py-24 bg-surface-container-lowest relative overflow-hidden">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Tech Card 1 -->
+<div class="p-8 bg-surface-container-high neon-border rounded-xl group hover:bg-surface-container-highest transition-colors">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6 border border-primary/20">
+<span class="material-symbols-outlined text-primary" data-icon="satellite_alt">satellite_alt</span>
+</div>
+<h3 class="text-2xl font-headline font-bold mb-4">듀얼 GPS 시스템</h3>
+<p class="text-on-surface-variant font-body leading-relaxed">
+                        동시 이중 주파수 수신으로 도심의 고층 빌딩 사이나 울창한 숲속에서도 핀포인트 정확도를 보장합니다.
+                    </p>
+</div>
+<!-- Tech Card 2 -->
+<div class="p-8 bg-surface-container-high neon-border rounded-xl group hover:bg-surface-container-highest transition-colors">
+<div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-6 border border-secondary/20">
+<span class="material-symbols-outlined text-secondary" data-icon="route">route</span>
+</div>
+<h3 class="text-2xl font-headline font-bold mb-4">도심 속 정밀함</h3>
+<p class="text-on-surface-variant font-body leading-relaxed">
+                        스마트 다중 경로 억제 기술이 유리와 강철에서 발생하는 신호 반사를 필터링하여 모든 회전 구간을 1미터 단위로 추적합니다.
+                    </p>
+</div>
+<!-- Tech Card 3 -->
+<div class="p-8 bg-surface-container-high neon-border rounded-xl group hover:bg-surface-container-highest transition-colors">
+<div class="w-12 h-12 bg-tertiary/10 rounded-lg flex items-center justify-center mb-6 border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary" data-icon="bolt">bolt</span>
+</div>
+<h3 class="text-2xl font-headline font-bold mb-4">초고속 신호 포착</h3>
+<p class="text-on-surface-variant font-body leading-relaxed">
+                        3초 이내에 위성 신호를 고정합니다. 운동화 끈을 묶기도 전에 모든 준비가 끝납니다.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Analysis Dashboard (Bento Grid) -->
+<section class="py-24 bg-background">
+<div class="max-w-7xl mx-auto px-6">
+<div class="mb-16 text-center">
+<h2 class="text-4xl md:text-5xl font-headline font-extrabold mb-4">고급 러닝 <span class="text-secondary">분석.</span></h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">몰입형 대시보드를 통해 프로급 지표로 당신의 퍼포먼스를 시각화하세요.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-4 h-full md:h-[600px]">
+<div class="md:col-span-2 md:row-span-2 bg-surface-container-high rounded-2xl p-8 border border-outline-variant flex flex-col justify-between overflow-hidden relative">
+<div>
+<span class="text-secondary font-label text-xs uppercase tracking-tighter">실시간 페이스 분석</span>
+<h4 class="text-3xl font-headline font-bold mt-2">꾸준한 성과.</h4>
+</div>
+<div class="mt-8 flex-grow flex items-end gap-2">
+<div class="w-full bg-secondary/20 rounded-t-lg h-24 hover:bg-secondary/40 transition-all"></div>
+<div class="w-full bg-secondary/20 rounded-t-lg h-32 hover:bg-secondary/40 transition-all"></div>
+<div class="w-full bg-secondary/20 rounded-t-lg h-48 hover:bg-secondary/40 transition-all"></div>
+<div class="w-full bg-secondary/40 rounded-t-lg h-64 hover:bg-secondary/60 transition-all"></div>
+<div class="w-full bg-secondary/20 rounded-t-lg h-40 hover:bg-secondary/40 transition-all"></div>
+<div class="w-full bg-secondary/20 rounded-t-lg h-56 hover:bg-secondary/40 transition-all"></div>
+</div>
+<img alt="Analytics graphic" class="absolute -bottom-10 -right-10 opacity-10 w-2/3 grayscale" data-alt="Abstract data visualization with flowing lines and glowing points on a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw10gl7bgEtYi3Sudz_4oXVACYjG20ycCNBdx35aifGip1Mip7bXZiEI3pyQbowiGmfctYlZK2hyZsImgWjdJ5fQfGgLH6zP2O5kkwki8qWi6yhka7kv5SkYwWWVfbG99rl-fU7IjDlM-K8e_9AbuPXDdGaP6V-mrMcoCy_L_QTXmBthRCQeUPHIf-TafGGeIMOcU2xMbJrSiXwwjs6GDwBlswaZed9hGFehAXVrG6-tOVWbYIRe-s_vK4PgZEDAExUT98kCpuvBCS"/>
+</div>
+<div class="md:col-span-2 bg-surface-container-high rounded-2xl p-6 border border-outline-variant flex items-center justify-between">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary" data-icon="favorite" data-weight="fill">favorite</span>
+<span class="font-label text-xs uppercase">VO2 MAX 트래킹</span>
+</div>
+<div class="text-4xl font-headline font-bold">58 <span class="text-sm font-normal text-on-surface-variant">매우 우수</span></div>
+</div>
+<div class="w-32 h-16 bg-gradient-to-r from-primary/10 to-primary/40 rounded-full blur-xl"></div>
+</div>
+<div class="bg-surface-container-high rounded-2xl p-6 border border-outline-variant flex flex-col justify-between">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="footprint">footprint</span>
+<div>
+<div class="text-2xl font-headline font-bold">184</div>
+<span class="font-label text-xs uppercase text-on-surface-variant">평균 케이던스 (CADENCE)</span>
+</div>
+</div>
+<div class="bg-surface-container-high rounded-2xl p-6 border border-outline-variant flex flex-col justify-between">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="timer">timer</span>
+<div>
+<div class="text-2xl font-headline font-bold">04'12"</div>
+<span class="font-label text-xs uppercase text-on-surface-variant">마지막 랩</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Design / UI Section -->
+<section class="py-24 relative">
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+<div class="order-2 md:order-1 relative">
+<div class="aspect-square bg-surface-dim rounded-full neon-border flex items-center justify-center p-12 relative">
+<div class="absolute inset-0 bg-primary/5 rounded-full animate-pulse"></div>
+<div class="text-center relative z-10">
+<span class="font-label text-primary text-4xl block mb-2 font-bold">07:24</span>
+<span class="font-label text-on-surface-variant text-xs uppercase tracking-widest">현재 페이스</span>
+<div class="mt-8 flex justify-center gap-6">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer" data-icon="swipe_left">swipe_left</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer" data-icon="swipe_right">swipe_right</span>
+</div>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2 space-y-8">
+<h2 class="text-4xl md:text-5xl font-headline font-extrabold leading-tight">미니멀 UI. <br/> <span class="text-primary">고스트 인터페이스.</span></h2>
+<p class="text-on-surface-variant text-lg leading-relaxed">
+                    모든 노이즈를 제거했습니다. 제스처 기반 인터페이스는 장갑을 끼고 있거나 땀을 흘리는 상황에서도 스와이프와 탭에 즉각 반응합니다. 물리 버튼 없이, 방해 요소 없이—필요한 순간에 가장 순수한 퍼포먼스 데이터를 확인하세요.
+                </p>
+<ul class="space-y-4">
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body">2000 니트 밝기의 고대비 OLED 디스플레이.</span>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body">화면을 보지 않고도 조작 가능한 햅틱 피드백.</span>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body">RunPro 앱을 통한 완벽한 데이터 화면 커스터마이징.</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24 bg-surface-container-low border-y border-outline-variant">
+<div class="max-w-4xl mx-auto px-6 text-center">
+<h2 class="text-4xl md:text-6xl font-headline font-extrabold mb-8">누구보다 앞서나갈 <span class="text-[#ff2d78] italic">준비가 되셨나요?</span></h2>
+<div class="inline-flex flex-col md:flex-row gap-6 items-center">
+<button class="w-full md:w-auto px-12 py-5 bg-[#ff2d78] text-[#1a0010] font-headline font-extrabold uppercase tracking-widest hover:scale-105 transition-transform shadow-[0_0_30px_rgba(255,45,120,0.3)]">
+                    지금 RunPro 구매하기
+                </button>
+<span class="text-on-surface-variant font-label">$399부터 시작</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-[#0a0a12] w-full py-12 px-6 border-t border-[#ff2d78]/20">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 max-w-7xl mx-auto font-['Space_Grotesk'] text-sm tracking-tight">
+<div class="flex flex-col items-center md:items-start gap-2">
+<div class="text-[#ff2d78] font-bold text-xl uppercase tracking-widest">RunPro</div>
+<p class="text-white/40 text-center md:text-left">© 2024 RunPro Dual GPS. 전광석화 같은 질주를 위해 설계되었습니다.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-white/40 hover:text-[#00ffcc] transition-colors opacity-80 hover:opacity-100" href="#">개인정보 처리방침</a>
+<a class="text-white/40 hover:text-[#00ffcc] transition-colors opacity-80 hover:opacity-100" href="#">이용약관</a>
+<a class="text-white/40 hover:text-[#00ffcc] transition-colors opacity-80 hover:opacity-100" href="#">지원</a>
+<a class="text-white/40 hover:text-[#00ffcc] transition-colors opacity-80 hover:opacity-100" href="#">문의하기</a>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-white/40 hover:text-[#ff2d78] cursor-pointer" data-icon="language">language</span>
+<span class="material-symbols-outlined text-white/40 hover:text-[#ff2d78] cursor-pointer" data-icon="share">share</span>
+</div>
+</div>
+</footer>
+</body></html>
